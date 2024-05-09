@@ -138,10 +138,7 @@ protected:
     : m_ppfPorts(new LADSPA_Data_ptr[lPortCount]) {
   }
   virtual ~CMT_PluginInstance() {
-    if (m_ppfPorts != nullptr){
-      delete [] m_ppfPorts;
-      m_ppfPorts = nullptr; // set pointer to nullptr after deletion
-    }
+    delete [] m_ppfPorts;
   }
 
   friend void CMT_ConnectPort(LADSPA_Handle Instance,
