@@ -57,6 +57,8 @@
 #define PI 3.14159265358979
 #endif
 
+namespace {
+
 typedef struct Envelope
 {
   int          envelope_decay;
@@ -65,10 +67,10 @@ typedef struct Envelope
   Envelope () : envelope_decay (0), envelope (0.0) {}
 } Envelope;
 
-static LADSPA_Data *g_sine_table;
-static LADSPA_Data *g_triangle_table;
-static LADSPA_Data *g_pulse_table;
-static int          ref_count;
+LADSPA_Data *g_sine_table;
+LADSPA_Data *g_triangle_table;
+LADSPA_Data *g_pulse_table;
+int          ref_count;
 
 class Organ : CMT_PluginInstance
 {
@@ -278,7 +280,7 @@ class Organ : CMT_PluginInstance
 
 };
 
-static LADSPA_PortDescriptor g_psPortDescriptors[] =
+LADSPA_PortDescriptor g_psPortDescriptors[] =
 {
   LADSPA_PORT_AUDIO | LADSPA_PORT_OUTPUT,
   LADSPA_PORT_CONTROL | LADSPA_PORT_INPUT,
@@ -303,7 +305,7 @@ static LADSPA_PortDescriptor g_psPortDescriptors[] =
   LADSPA_PORT_CONTROL | LADSPA_PORT_INPUT
 };
 
-static const char * const g_psPortNames[] =
+const char * const g_psPortNames[] =
 {
   "Out",
   "Gate",
@@ -317,7 +319,7 @@ static const char * const g_psPortNames[] =
   "Attack Hi (Secs)", "Decay Hi (Secs)", "Sustain Hi (Level)", "Release Hi (Secs)",
 };
 
-static LADSPA_PortRangeHint g_psPortRangeHints[] =
+LADSPA_PortRangeHint g_psPortRangeHints[] =
 {
   /* Hints, Lower bound, Upper bound */
   { 0, 0.0, 0.0 },
@@ -342,6 +344,8 @@ static LADSPA_PortRangeHint g_psPortRangeHints[] =
   { LADSPA_HINT_BOUNDED_ABOVE | LADSPA_HINT_BOUNDED_BELOW, 0.00, 1.0 },
   { LADSPA_HINT_BOUNDED_ABOVE | LADSPA_HINT_BOUNDED_BELOW, 0.01, 1.0 }
 };
+
+} // namespace
 
 void
 initialise_organ() {
