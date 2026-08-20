@@ -63,6 +63,8 @@
 #define PI 3.14159265358979F
 #endif
 
+namespace {
+
 typedef struct Envelope
 {
   int          envelope_decay;
@@ -356,7 +358,7 @@ public:
   }
 };
 
-static LADSPA_PortDescriptor g_psPortDescriptors[] =
+LADSPA_PortDescriptor g_psPortDescriptors[] =
 {
   LADSPA_PORT_AUDIO | LADSPA_PORT_OUTPUT,
   LADSPA_PORT_CONTROL | LADSPA_PORT_INPUT,
@@ -389,7 +391,7 @@ static LADSPA_PortDescriptor g_psPortDescriptors[] =
   LADSPA_PORT_CONTROL | LADSPA_PORT_INPUT
 };
 
-static const char * const g_psPortNames[] =
+const char * const g_psPortNames[] =
 {
   "Out",
   "Gate",
@@ -429,7 +431,7 @@ static const char * const g_psPortNames[] =
   "Filter Release"
 };
 
-static LADSPA_PortRangeHint g_psPortRangeHints[] =
+LADSPA_PortRangeHint g_psPortRangeHints[] =
 {
   /* Hints, Lower bound, Upper bound */
   { 0, 0.0, 0.0 },
@@ -473,6 +475,8 @@ static LADSPA_PortRangeHint g_psPortRangeHints[] =
   { LADSPA_HINT_BOUNDED_ABOVE | LADSPA_HINT_BOUNDED_BELOW, 0.00, 1.0 },
   { LADSPA_HINT_BOUNDED_ABOVE | LADSPA_HINT_BOUNDED_BELOW, 0.01, 8.0 }
 };
+
+} // namespace
 
 void
 initialise_analogue() {
